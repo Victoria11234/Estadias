@@ -1,0 +1,107 @@
+{% set current_path = request.path %}
+{% set form_paths = [
+    '/idf.html',
+    '/ligas_eventos.html',
+    '/mantenimiento.html',
+    '/prestamos.html',
+    '/refrendo.html',
+    '/resguardo.html',
+    '/respaldo.html',
+    '/salidas.html',
+    '/resguardo_inventario.html',
+    '/toners.html',
+    '/correo.html',
+    '/usuarios.html',
+] %}
+
+<div class="menu-btn sidebar-btn" id="sidebar-btn">
+    <i class="bx bx-menu-left"></i>
+    <i class="bx bx-x"></i>
+</div>
+<div class="dark-mode-btn" id="dark-mode-btn">
+    <i class='bx bx-moon'></i>
+    <i class='bx bx-sun'></i>
+</div>
+
+<div class="sidebar" id="sidebar">
+    <div class="header">
+        <div class="menu-btn" id="menu-btn">
+            <i class='bx bx-chevron-left'></i>
+        </div>
+        <div class="brand">
+            <img src="/static/EANHM.png" alt="Logo">
+            <span>EAHNM</span>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <ul class="menu">
+            <li class="menu-item menu-item-static{% if current_path == '/' or current_path == '/index.html' %} active{% endif %}">
+                <a href="index.html" class="menu-link">
+                    <i class="bx bx-home-alt-2"></i>
+                    <span>Inicio</span>
+                </a>
+            </li>
+
+            <li class="menu-item menu-item-static{% if current_path == '/inventario.html' %} active{% endif %}">
+                <a href="inventario.html" class="menu-link">
+                    <i class="bx bx-package"></i>
+                    <span>Inventario</span>
+                </a>
+            </li>
+
+            <li class="menu-item menu-item-dropdown{% if current_path in form_paths %} active{% endif %}">
+                <a href="#" class="menu-link">
+                    <i class="bx bx-edit"></i>
+                    <span>Formularios</span>
+                    <i class="bx bx-chevron-down"></i>
+                </a>
+                <ul class="sub-menu">
+                    <li><a href="idf.html" class="sub-menu-link">Mantenimiento de IDF</a></li>
+                    <li><a href="ligas_eventos.html" class="sub-menu-link">Ligas</a></li>
+                    <li><a href="mantenimiento.html" class="sub-menu-link">Mantenimiento de Equipos</a></li>
+                    <li><a href="prestamos.html" class="sub-menu-link">Préstamos de equipos</a></li>
+                    <li><a href="refrendo.html" class="sub-menu-link">Refrendo de credencial</a></li>
+                    <li><a href="resguardo.html" class="sub-menu-link">Resguardo de equipos y accesorios de cómputo</a></li>
+                    <li><a href="respaldo.html" class="sub-menu-link">Respaldo de datos</a></li>
+                    <li><a href="salidas.html" class="sub-menu-link">Vale de salidas</a></li>
+                    <li><a href="resguardo_inventario.html" class="sub-menu-link">Resguardo de Inventario</a></li>
+                    <li><a href="toners.html" class="sub-menu-link">Requisición de tóner</a></li>
+                    <li><a href="correo.html" class="sub-menu-link">Solicitud de correo electrónico</a></li>
+                    <li><a href="usuarios.html" class="sub-menu-link">Atención a usuarios</a></li>
+                </ul>
+            </li>
+
+            <li class="menu-item menu-item-static{% if current_path == '/reporte_trimestral.html' %} active{% endif %}">
+                <a href="/reporte_trimestral.html" class="menu-link">
+                    <i class="bx bxs-report"></i>
+                    <span>Reporte trimestral</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <ul class="menu">
+            <li class="menu-item menu-item-static{% if current_path == '/configuración.html' or current_path == '/configuracion.html' %} active{% endif %}">
+                <a href="configuración.html" class="menu-link">
+                    <i class="bx bx-cog"></i>
+                    <span>Configuración</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="user">
+            <div class="user-img">
+                <img src="/static/user.png" alt="User">
+            </div>
+            <div class="user-data">
+                <span class="name"></span>
+                <span class="role"></span>
+            </div>
+            <div class="user-icon">
+                <i class="bx bx-arrow-out-right-stroke-circle-half"></i>
+            </div>
+        </div>
+    </div>
+</div>

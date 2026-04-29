@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Configuración</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/configuración.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="config-header">
+			<div>
+				<h1>Configuración</h1>
+				<h2>Administra tu cuenta y seguridad</h2>
+			</div>
+		</section>
+
+		<section class="config-shell card">
+			<aside class="config-menu" aria-label="Opciones de configuración">
+				<button class="config-menu-item active" data-target="perfil-panel" type="button">
+					<i class='bx bx-user'></i>
+					<span>Nombre de usuario</span>
+				</button>
+				<button class="config-menu-item" data-target="foto-panel" type="button">
+					<i class='bx bx-image-add'></i>
+					<span>Foto de usuario</span>
+				</button>
+				<button class="config-menu-item" data-target="seguridad-panel" type="button">
+					<i class='bx bx-lock-alt'></i>
+					<span>Cambio de contraseña</span>
+				</button>
+			</aside>
+
+			<div class="config-content">
+				<p id="config-message" class="config-message" aria-live="polite"></p>
+
+				<section class="config-panel active" id="perfil-panel">
+					<h3>Datos de la cuenta</h3>
+					<form id="profile-form" class="config-form" novalidate>
+						<label>
+							<span>Nombre de usuario</span>
+							<input type="text" id="profile-name" name="name" required maxlength="150">
+						</label>
+						<label>
+							<span>Correo institucional</span>
+							<input type="email" id="profile-email" name="email" readonly>
+						</label>
+						<div class="config-actions">
+							<button type="submit" class="primary-btn">Guardar cambios</button>
+						</div>
+					</form>
+				</section>
+
+				<section class="config-panel" id="foto-panel">
+					<h3>Foto de perfil</h3>
+					<div class="photo-layout">
+						<div class="photo-preview-wrap">
+							<img id="profile-photo-preview" src="/static/user.png" alt="Vista previa de foto de perfil">
+						</div>
+						<form id="photo-form" class="config-form" novalidate>
+							<label>
+								<span>Selecciona una imagen (PNG, JPG o WEBP)</span>
+								<input type="file" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" required>
+							</label>
+							<div class="config-actions">
+								<button type="submit" class="primary-btn">Actualizar foto</button>
+							</div>
+						</form>
+					</div>
+				</section>
+
+				<section class="config-panel" id="seguridad-panel">
+					<h3>Cambiar contraseña</h3>
+					<form id="password-form" class="config-form" novalidate>
+						<label>
+							<span>Contraseña actual</span>
+							<input type="password" id="current-password" required minlength="8">
+						</label>
+						<label>
+							<span>Nueva contraseña</span>
+							<input type="password" id="new-password" required minlength="8">
+						</label>
+						<label>
+							<span>Confirmar nueva contraseña</span>
+							<input type="password" id="confirm-password" required minlength="8">
+						</label>
+						<div class="config-actions">
+							<button type="submit" class="primary-btn">Cambiar contraseña</button>
+						</div>
+					</form>
+				</section>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+	<script src="/static/js/configuración.js"></script>
+</body>
+</html>

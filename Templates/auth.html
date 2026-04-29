@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Sistema</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+</head>
+<body data-mode="{{ mode }}">
+    <main class="auth-shell">
+        <section class="auth-card">
+            <header class="auth-header">
+                <h1>Sistema EAHNM</h1>
+                <p>Departamento de Informatica</p>
+            </header>
+
+            <div class="auth-tabs">
+                <a href="/login" class="auth-tab {% if mode == 'login' %}active{% endif %}">Iniciar sesion</a>
+                <a href="/registro" class="auth-tab {% if mode == 'register' %}active{% endif %}">Registrarse</a>
+            </div>
+
+            <form id="login-form" class="auth-form {% if mode != 'login' %}hidden{% endif %}" novalidate>
+                <label for="login-email">Correo institucional</label>
+                <input id="login-email" type="email" required>
+
+                <label for="login-password">Contraseña</label>
+                <input id="login-password" type="password" required minlength="8">
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <form id="register-form" class="auth-form {% if mode != 'register' %}hidden{% endif %}" novalidate>
+                <label for="register-name">Nombre completo</label>
+                <input id="register-name" type="text" required>
+
+                <label for="register-email">Correo institucional</label>
+                <input id="register-email" type="email" required>
+
+                <label for="register-password">Contraseña</label>
+                <input id="register-password" type="password" required minlength="8">
+
+                <button type="submit">Crear cuenta</button>
+            </form>
+
+            <p id="auth-message" class="auth-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

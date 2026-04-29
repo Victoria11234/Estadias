@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Trimestral</title>
+    <link rel="stylesheet" href="/static/css/index.css">
+    <link rel="stylesheet" href="/static/css/reporte_trimestral.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    {% include '_sidebar.html' %}
+
+	<main>
+        <section class="reporte-head card">
+            <div>
+                <h1>Reporte Trimestral</h1>
+                <h2>Consolidado de registros</h2>
+            </div>
+            <div class="reporte-actions">
+                <button type="button" class="reporte-btn" id="reporte-refresh-btn"><i class="bx bx-refresh"></i><span>Actualizar</span></button>
+                <button type="button" class="reporte-btn" id="reporte-pdf-btn"><i class="bx bxs-file-pdf"></i><span>Exportar PDF</span></button>
+            </div>
+        </section>
+
+        <section class="card reporte-filters">
+            <label>
+                <span>Año</span>
+                <input type="number" id="reporte-year" min="2020" max="2100" step="1">
+            </label>
+            <label>
+                <span>Trimestre</span>
+                <select id="reporte-quarter">
+                    <option value="1">T1 (Ene-Mar)</option>
+                    <option value="2">T2 (Abr-Jun)</option>
+                    <option value="3">T3 (Jul-Sep)</option>
+                    <option value="4">T4 (Oct-Dic)</option>
+                </select>
+            </label>
+            <p id="reporte-periodo" class="reporte-periodo">Periodo: -</p>
+        </section>
+
+        <section class="card reporte-summary">
+            <div class="summary-item">
+                <span>Total del Periodo</span>
+                <strong id="reporte-total">0</strong>
+            </div>
+        </section>
+
+        <section class="card reporte-modulos-card">
+            <div class="reporte-table-head">
+                <h3>General</h3>
+            </div>
+            <div id="reporte-modulos" class="reporte-modulos-grid"></div>
+        </section>
+
+    </main>
+
+    <script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+    <script src="/static/js/reporte_trimestral.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

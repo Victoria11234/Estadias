@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Atención a Usuarios</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/usuarios.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="usuarios-page-header">
+			<div>
+				<h1>Atención Usuarios</h1>
+			</div>
+			<div class="usuarios-header-actions">
+				<a href="/historial.html?modulo=usuarios" class="history-link">
+					<i class="bx bx-history"></i>
+					<span>Historial</span>
+				</a>
+			</div>
+		</section>
+
+		<section class="card usuarios-form-card" id="usuarios-form-card" hidden>
+			<form id="usuarios-form" class="usuarios-form-grid">
+				<label>
+					<span>Fecha Solicitud</span>
+					<input type="date" name="fechaSolicitud" required>
+				</label>
+				<label>
+					<span>Hora Solicitud</span>
+					<input type="time" name="horaSolicitud" required>
+				</label>
+				<label>
+					<span>Nombre Solicitante</span>
+					<input type="text" name="nombreSolicitante" placeholder="Nombre completo" required>
+				</label>
+				<label>
+					<span>Usuario / Área</span>
+					<input type="text" name="area" placeholder="Área solicitante" required>
+				</label>
+				<label>
+					<span>Tipo de Solicitud</span>
+					<select name="tipoSolicitud" required>
+						<option value="">Seleccione...</option>
+						<option>Soporte Técnico</option>
+						<option>Instalación de Software</option>
+						<option>Revisión de Equipo</option>
+						<option>Mantenimiento</option>
+						<option>Otro</option>
+					</select>
+				</label>
+				<label>
+					<span>Estado</span>
+					<select name="estado" required>
+						<option>Pendiente</option>
+						<option>Completado</option>
+					</select>
+				</label>
+				<label>
+					<span>Fecha Atención</span>
+					<input type="date" name="fechaAtencion">
+				</label>
+				<label>
+					<span>Hora Atención</span>
+					<input type="time" name="horaAtencion">
+				</label>
+				<div class="usuarios-form-actions">
+					<button type="button" class="usuarios-btn usuarios-btn-light" id="cancel-record-btn">Cancelar</button>
+					<button type="submit" class="usuarios-btn usuarios-btn-primary">Guardar Registro</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="card usuarios-log-card">
+			<div class="usuarios-log-head">
+				<h3>Bitácora de Atención</h3>
+				<span class="usuarios-total" id="usuarios-total">Total: 0 registros</span>
+			</div>
+
+			<div class="usuarios-table-wrap">
+				<table class="usuarios-table" aria-label="Bitácora de atención a usuarios">
+					<thead>
+						<tr>
+							<th>Fecha Solicitud</th>
+							<th>Hora</th>
+							<th>Nombre Solicitante</th>
+							<th>Usuario / Área</th>
+							<th>Tipo de Solicitud</th>
+							<th>Fecha Atención</th>
+							<th>Hora</th>
+							<th>Estado</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="usuarios-table-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+	<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/usuarios.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

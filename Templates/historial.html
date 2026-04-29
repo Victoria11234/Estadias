@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Historial</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/historial.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="history-hero card">
+			<div>
+				<p class="history-kicker">Historial completo</p>
+				<h1 id="history-title">Historial</h1>
+				<p class="history-subtitle" id="history-subtitle">Consulta y filtra los registros guardados.</p>
+			</div>
+			<div class="history-hero-actions">
+				<a id="history-form-link" class="history-link" href="#"><i class="bx bx-edit"></i><span>Ir al formulario</span></a>
+			</div>
+		</section>
+
+		<section class="card history-filters">
+			<div class="history-filter-group history-search-group">
+				<i class="bx bx-search"></i>
+				<input id="history-search" type="search" placeholder="Buscar en todos los campos..." aria-label="Buscar en historial">
+			</div>
+			<label class="history-filter-group">
+				<span>Desde</span>
+				<input id="history-from" type="date">
+			</label>
+			<label class="history-filter-group">
+				<span>Hasta</span>
+				<input id="history-to" type="date">
+			</label>
+			<button type="button" class="history-link history-reset-btn" id="history-reset-btn"><i class="bx bx-reset"></i><span>Limpiar filtros</span></button>
+		</section>
+
+		<section class="card history-summary">
+			<div>
+				<span class="history-summary-label">Registros visibles</span>
+				<strong id="history-count">0</strong>
+			</div>
+			<div>
+				<span class="history-summary-label">Última actualización</span>
+				<strong id="history-last-date">-</strong>
+			</div>
+		</section>
+
+		<section class="card history-table-card">
+			<div class="history-table-wrap">
+				<table class="history-table" aria-label="Historial de registros">
+					<thead id="history-table-head"></thead>
+					<tbody id="history-table-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+	<script src="/static/js/historial.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mantenimiento IDF</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/idf.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="idf-head">
+			<div>
+				<h1>Mantenimiento IDF</h1>
+			</div>
+			<a href="/historial.html?modulo=idf" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card idf-card" id="idf-form">
+			<div class="idf-top-grid">
+				<section class="idf-box">
+					<h3>Datos Generales</h3>
+					<div class="idf-grid-2">
+						<label><span>Área</span><input type="text" name="area" required></label>
+						<label><span>Ubicación IDF</span><input type="text" name="ubicacion" required></label>
+						<label>
+							<span>Tipo mantenimiento</span>
+							<select name="tipoMantenimiento" required>
+								<option value="">Seleccione...</option>
+								<option value="Preventivo">Preventivo</option>
+								<option value="Correctivo">Correctivo</option>
+							</select>
+						</label>
+						<label><span>Responsable</span><input type="text" name="responsable" required></label>
+					</div>
+				</section>
+
+				<section class="idf-box">
+					<h3>Frecuencia</h3>
+					<div class="idf-grid-2">
+						<label><span>Frecuencia</span><input type="text" name="frecuencia" value="Semestral" required></label>
+						<label><span>Programada</span><input type="date" name="fechaProgramada" required></label>
+						<label><span>Realizada</span><input type="date" name="fechaRealizada" required></label>
+						<label><span>Próxima</span><input type="date" name="fechaProxima" required></label>
+					</div>
+				</section>
+			</div>
+
+			<div class="idf-mid-grid">
+				<section class="idf-box">
+					<h3>Actividades Realizadas</h3>
+					<div class="idf-table-wrap">
+						<table class="idf-activities-table">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>Actividad</th>
+									<th>Detalle / Observaciones</th>
+									<th>Estado</th>
+									<th>Responsable</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr><td>1</td><td>Limpieza de gabinetes y paneles</td><td><input type="text" name="act1Detalle"></td><td><select name="act1Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act1Responsable"></td></tr>
+								<tr><td>2</td><td>Inspección de acometida y patch cords</td><td><input type="text" name="act2Detalle"></td><td><select name="act2Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act2Responsable"></td></tr>
+								<tr><td>3</td><td>Pruebas de conectividad</td><td><input type="text" name="act3Detalle"></td><td><select name="act3Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act3Responsable"></td></tr>
+								<tr><td>4</td><td>Etiquetado y organización de puertos</td><td><input type="text" name="act4Detalle"></td><td><select name="act4Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act4Responsable"></td></tr>
+								<tr><td>5</td><td>Revisión eléctrica y UPS</td><td><input type="text" name="act5Detalle"></td><td><select name="act5Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act5Responsable"></td></tr>
+								<tr><td>6</td><td>Validación de temperatura y ventilación</td><td><input type="text" name="act6Detalle"></td><td><select name="act6Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act6Responsable"></td></tr>
+								<tr><td>7</td><td>Verificación de seguridad física</td><td><input type="text" name="act7Detalle"></td><td><select name="act7Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act7Responsable"></td></tr>
+								<tr><td>8</td><td>Respaldo de bitácora técnica</td><td><input type="text" name="act8Detalle"></td><td><select name="act8Estado"><option>Realizado</option><option>No aplica</option><option>Pendiente</option></select></td><td><input type="text" name="act8Responsable"></td></tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<section class="idf-box">
+					<h3>Hallazgos / Incidencias Detectadas</h3>
+					<textarea name="hallazgos" rows="8" placeholder="Describe hallazgos..."></textarea>
+					<h3>Recomendaciones</h3>
+					<textarea name="recomendaciones" rows="8" placeholder="Escribe recomendaciones..."></textarea>
+				</section>
+			</div>
+
+			<div class="idf-actions">
+				<span class="autosave-status" id="idf-autosave-status">Borrador listo</span>
+				<div class="idf-actions-buttons">
+					<button type="button" class="idf-secondary-btn" id="idf-clear-btn">Limpiar</button>
+					<button type="submit" class="idf-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card idf-log-card">
+			<div class="idf-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="idf-total">Total: 0</span>
+			</div>
+			<div class="idf-log-table-wrap">
+				<table class="idf-log-table" aria-label="Tabla de registros IDF">
+					<thead>
+						<tr>
+							<th>Área</th>
+							<th>Ubicación</th>
+							<th>Tipo</th>
+							<th>Programada</th>
+							<th>Realizada</th>
+							<th>Próxima</th>
+							<th>Responsable</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="idf-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/idf.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

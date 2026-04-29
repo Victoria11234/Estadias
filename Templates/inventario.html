@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Resguardo de Inventario</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/inventario.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="inventario-head">
+			<div>
+				<h1>Inventario</h1>
+			</div>
+			<a href="/historial.html?modulo=inventario" class="history-link"><i class="bx bx-history"></i><span>Historial</span></a>
+		</section>
+
+		<form class="card inventario-card" id="inventario-form">
+			<div class="inventario-grid">
+				<label><span>Código Inventario</span><input type="text" name="codigoInventario" required></label>
+				<label><span>Descripción</span><input type="text" name="descripcion" required></label>
+				<label><span>Categoría</span><input type="text" name="categoria" required></label>
+				<label><span>Cantidad</span><input type="number" name="cantidad" min="1" step="1" required></label>
+				<label><span>Área</span><input type="text" name="area" required></label>
+				<label><span>Responsable</span><input type="text" name="responsable" required></label>
+				<label><span>Fecha Registro</span><input type="date" name="fechaRegistro" required></label>
+				<label><span>Estatus</span>
+					<select name="estatus" required>
+						<option value="">Seleccione...</option>
+						<option value="Activo">Activo</option>
+						<option value="En préstamo">En préstamo</option>
+						<option value="Baja">Baja</option>
+					</select>
+				</label>
+			</div>
+			<label class="inventario-nota"><span>Observaciones</span><textarea name="observaciones" rows="3"></textarea></label>
+
+			<div class="inventario-actions">
+				<span class="autosave-status" id="inventario-autosave-status">Borrador listo</span>
+				<div class="inventario-actions-buttons">
+					<button type="button" class="inventario-secondary-btn" id="inventario-clear-btn">Limpiar</button>
+					<button type="submit" class="inventario-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card inventario-log-card">
+			<div class="inventario-log-head"><h3>Registros Guardados</h3><span id="inventario-total">Total: 0</span></div>
+			<div class="inventario-log-table-wrap">
+				<table class="inventario-log-table" aria-label="Tabla de inventario">
+					<thead>
+						<tr>
+							<th>Código</th>
+							<th>Descripción</th>
+							<th>Categoría</th>
+							<th>Cantidad</th>
+							<th>Área</th>
+							<th>Responsable</th>
+							<th>Fecha</th>
+							<th>Estatus</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="inventario-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/inventario.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Vale de Salidas</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/salidas.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="prestamos-head">
+			<div>
+				<h1>Vale de Salidas</h1>
+			</div>
+			<a href="/historial.html?modulo=salidas" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card prestamos-card" id="prestamos-form">
+			<input type="hidden" name="registroId" id="registro-id">
+			<section class="prestamos-section">
+				<div class="line-grid">
+					<label>
+						<span>Nombre del solicitante</span>
+						<input type="text" name="nombreSolicitante" required>
+					</label>
+				</div>
+
+				<h3>Equipo solicitado</h3>
+				<div class="checks-grid checks-3">
+					<label><input type="checkbox" name="equipos" value="Laptop / PC"> Laptop / PC</label>
+					<label><input type="checkbox" name="equipos" value="Videoproyector"> Videoproyector</label>
+					<label><input type="checkbox" name="equipos" value="Cámara fotográfica"> Cámara fotográfica</label>
+					<label><input type="checkbox" name="equipos" value="Cámara de video"> Cámara de video</label>
+					<label><input type="checkbox" name="equipos" value="Grabadora TASCAM"> Grabadora de voz TASCAM</label>
+					<label><input type="checkbox" name="equipos" value="Grabadora de voz"> Grabadora de voz</label>
+					<label><input type="checkbox" name="equipos" value="Equipo de sonido grande"> Equipo de sonido grande</label>
+					<label><input type="checkbox" name="equipos" value="Equipo de sonido chico"> Equipo de sonido chico</label>
+					<label><input type="checkbox" name="equipos" value="Micrófonos inalámbricos"> Micrófonos inalámbricos</label>
+					<label><input type="checkbox" name="equipos" value="Micrófonos solapa/diadema"> Micrófonos solapa/diadema</label>
+					<label><input type="checkbox" name="equipos" value="Cámara profesional"> Cámara profesional</label>
+					<label><input type="checkbox" name="equipos" value="GPS"> GPS</label>
+					<label><input type="checkbox" name="equipos" value="Microscopio"> Microscopio</label>
+				</div>
+			</section>
+
+			<section class="prestamos-section">
+				<h3>Accesorios</h3>
+				<div class="checks-grid checks-4">
+					<label><input type="checkbox" name="accesorios" value="Cargador"> Cargador</label>
+					<label><input type="checkbox" name="accesorios" value="Pila"> Pila</label>
+					<label><input type="checkbox" name="accesorios" value="Maletín/Estuche"> Maletín / Estuche</label>
+					<label><input type="checkbox" name="accesorios" value="Bocinas"> Bocinas</label>
+					<label><input type="checkbox" name="accesorios" value="Apuntador"> Apuntador</label>
+					<label><input type="checkbox" name="accesorios" value="Cámara web"> Cámara web</label>
+					<label><input type="checkbox" name="accesorios" value="Cables"> Cables</label>
+					<label><input type="checkbox" name="accesorios" value="Múltiple/Extensión"> Múltiple / Extensión</label>
+					<label><input type="checkbox" name="accesorios" value="Adaptador red"> Adaptador red</label>
+					<label><input type="checkbox" name="accesorios" value="Adaptador HDMI"> Adaptador HDMI</label>
+					<label><input type="checkbox" name="accesorios" value="Adaptador MAC"> Adaptador MAC</label>
+					<label><input type="checkbox" name="accesorios" value="Adaptador F"> Adaptador F</label>
+					<label><input type="checkbox" name="accesorios" value="Control remoto"> Control remoto</label>
+				</div>
+			</section>
+
+			<section class="prestamos-section">
+				<div class="line-grid">
+					<label>
+						<span>Actividad en la cual se utilizará</span>
+						<input type="text" name="actividad" required>
+					</label>
+					<label>
+						<span>Nota</span>
+						<textarea name="nota" rows="3"></textarea>
+					</label>
+				</div>
+			</section>
+
+			<section class="prestamos-section date-time-grid">
+				<label><span>Fecha Préstamo</span><input type="date" name="fechaPrestamo" required></label>
+				<label><span>Hora Préstamo</span><input type="time" name="horaPrestamo" required></label>
+				<label><span>Fecha a Entregar Equipo</span><input type="date" name="fechaEntrega" required></label>
+				<label><span>Hora para Entrega</span><input type="time" name="horaEntrega" required></label>
+			</section>
+
+			<section class="prestamos-section terms-box">
+				<h3>Términos y condiciones del préstamo</h3>
+				<p>Al firmar acepta las condiciones y penalizaciones del préstamo de cualquiera de los siguientes equipos: computadora portátil, computadora de escritorio, videoproyector, cámara fotográfica, cámara de video, equipo de sonido, grabadora de voz, micrófonos, GPS, microscopios, entre otros, así como accesorios o demás equipo que solicite.</p>
+				<p>El solicitante se hace responsable de los costos de posibles reparaciones y reposiciones totales o parciales de los componentes que resulten dañados por maltrato, mal uso, por sustitución no autorizada de componentes o desperfectos en el equipo que sean imputables al solicitante.</p>
+				<p>El solicitante podrá optar por la reposición de los bienes afectados, en cuyo caso deberá entregar refacciones originales nuevas para restablecer la funcionalidad del equipo. En caso de robo o extravío de la computadora portátil, videoproyector, cámara fotográfica, cámara de video, equipo de sonido, grabadora de voz, micrófonos, GPS, microscopios, entre otros, así como de cualesquiera de sus accesorios; el solicitante se obliga a entregar al Departamento de Informática de la EAHNM un equipo o accesorio nuevo o de características y marcas técnicas similares.</p>
+				<p class="penalty-text">En caso de no realizar la entrega en la fecha y hora señalada por el solicitante, se cobrará una penalización de $100.00 por día transcurrido hasta que se haga entrega del equipo.</p>
+				<div class="sign-grid">
+					<label><span>Solicitante (Nombre y Firma)</span><input type="text" name="firmaSolicitante" required></label>
+					<label><span>Entrega (Personal de Informática)</span><input type="text" name="firmaEntrega" required></label>
+					<label><span>Autorización Jefatura Informática</span><input type="text" name="firmaJefatura" required></label>
+				</div>
+			</section>
+
+			<section class="prestamos-section devolucion-box">
+				<h3>Devolución de equipo</h3>
+				<div class="date-time-grid">
+					<label><span>Fecha Entregar Equipo</span><input type="date" name="fechaDevolucion"></label>
+					<label><span>Hora para Entrega</span><input type="time" name="horaDevolucion"></label>
+				</div>
+				<div class="return-status-grid">
+					<label><span>¿El equipo se entregó en la fecha y hora?</span>
+						<select name="entregaPuntual">
+							<option value="">Seleccione...</option>
+							<option value="Sí">Sí</option>
+							<option value="No">No</option>
+						</select>
+					</label>
+					<label><span>Cantidad cobrada ($)</span><input type="number" name="cantidadCobrada" min="0" step="0.01" placeholder="0.00"></label>
+				</div>
+				<div class="line-grid">
+					<label><span>Nombre y firma personal informática que recibe</span><input type="text" name="firmaRecibe"></label>
+					<label><span>Conformidad del solicitante</span><input type="text" name="firmaConformidad"></label>
+					<label><span>Observaciones</span><textarea name="observaciones" rows="2"></textarea></label>
+				</div>
+			</section>
+
+			<div class="prestamos-actions">
+				<span class="autosave-status" id="prestamos-autosave-status">Borrador listo</span>
+				<div class="prestamos-actions-buttons">
+					<button type="button" class="prestamos-secondary-btn" id="prestamos-clear-btn">Limpiar</button>
+					<button type="submit" class="prestamos-save-btn" id="prestamos-submit-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card prestamos-log-card">
+			<div class="prestamos-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="prestamos-total">Total: 0</span>
+			</div>
+			<div class="prestamos-log-table-wrap">
+				<table class="prestamos-log-table" aria-label="Tabla de registros de préstamos">
+					<thead>
+						<tr>
+							<th>Solicitante</th>
+							<th>Equipo(s)</th>
+							<th>Accesorios</th>
+							<th>Actividad</th>
+							<th>Fecha préstamo</th>
+							<th>Fecha entrega</th>
+							<th>Estado</th>
+							<th>Acción</th>
+						</tr>
+					</thead>
+					<tbody id="prestamos-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/salidas.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

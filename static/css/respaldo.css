@@ -1,0 +1,252 @@
+.respaldo-head {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.respaldo-head > .respaldo-print-btn:first-of-type {
+    margin-left: auto;
+}
+
+.respaldo-print-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    min-height: 2.2rem;
+    padding: 0.4rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.respaldo-card {
+    gap: 1rem;
+}
+
+.respaldo-subtitle {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.35rem;
+}
+
+.respaldo-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.7fr 1.3fr 1.3fr 1fr 0.7fr 1.4fr;
+    gap: 0.6rem;
+}
+
+.respaldo-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.respaldo-grid span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.respaldo-grid input {
+    min-height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: 0.36rem 0.5rem;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+.respaldo-grid input:focus {
+    border-color: var(--color-text-secondary);
+}
+
+.respaldo-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.autosave-status {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.respaldo-actions-buttons {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.respaldo-save-btn,
+.respaldo-secondary-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.respaldo-save-btn {
+    background-color: var(--color-text-secondary);
+    color: var(--color-tooltip-text);
+}
+
+.respaldo-secondary-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.respaldo-log-card {
+    margin-top: 1rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.respaldo-log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.respaldo-log-head h3 {
+    font-size: 0.92rem;
+}
+
+.respaldo-log-head span {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.respaldo-log-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.respaldo-log-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+}
+
+.respaldo-log-table th,
+.respaldo-log-table td {
+    padding: 0.7rem 0.4rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.respaldo-log-table th {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 0.35rem;
+}
+
+.action-btn:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.empty-log td {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+@media (max-width: 1260px) {
+    .respaldo-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 700px) or (max-height: 683px) {
+    .respaldo-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .respaldo-print-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .respaldo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .respaldo-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .respaldo-actions-buttons {
+        width: 100%;
+    }
+
+    .respaldo-save-btn,
+    .respaldo-secondary-btn {
+        flex: 1;
+    }
+
+    .respaldo-log-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media print {
+    .sidebar,
+    .sidebar-btn,
+    .dark-mode-btn,
+    .respaldo-head,
+    .respaldo-actions,
+    .respaldo-log-card {
+        display: none !important;
+    }
+
+    body,
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .respaldo-card {
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+    }
+}

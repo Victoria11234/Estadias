@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Respaldo de Datos</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/respaldo.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="respaldo-head">
+			<div>
+				<h1>Respaldo de Datos</h1>
+			</div>
+			<a href="/historial.html?modulo=respaldo" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card respaldo-card" id="respaldo-form">
+			<div class="respaldo-grid">
+				<label>
+					<span>Tipo de Equipo</span>
+					<input type="text" name="tipoEquipo" placeholder="Ej. Laptop" required>
+				</label>
+				<label>
+					<span>Nombre Resguardante(s)</span>
+					<input type="text" name="nombreResguardante" placeholder="Nombre" required>
+				</label>
+				<label>
+					<span>Tamaño Total de los Archivos Respaldados</span>
+					<input type="text" name="tamanoArchivos" placeholder="Ej. 120 GB" required>
+				</label>
+				<label>
+					<span>Nombre del Área</span>
+					<input type="text" name="nombreArea" placeholder="Área" required>
+				</label>
+				<label>
+					<span>Fecha de Respaldo</span>
+					<input type="date" name="fechaRespaldo" required>
+				</label>
+				<label>
+					<span>Folio</span>
+					<input type="text" name="folio" placeholder="Folio" required>
+				</label>
+				<label>
+					<span>Firma Servicio Recibido</span>
+					<input type="text" name="firmaServicio" placeholder="Nombre/Firma" required>
+				</label>
+			</div>
+
+			<div class="respaldo-actions">
+				<span class="autosave-status" id="respaldo-autosave-status">Borrador listo</span>
+				<div class="respaldo-actions-buttons">
+					<button type="button" class="respaldo-secondary-btn" id="respaldo-clear-btn">Limpiar</button>
+					<button type="submit" class="respaldo-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card respaldo-log-card">
+			<div class="respaldo-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="respaldo-total">Total: 0</span>
+			</div>
+			<div class="respaldo-log-table-wrap">
+				<table class="respaldo-log-table" aria-label="Tabla de registros de respaldo">
+					<thead>
+						<tr>
+							<th>Tipo de Equipo</th>
+							<th>Nombre Resguardante(s)</th>
+							<th>Tamaño Archivos</th>
+							<th>Nombre del Área</th>
+							<th>Fecha de Respaldo</th>
+							<th>Folio</th>
+							<th>Firma Servicio Recibido</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="respaldo-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/respaldo.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

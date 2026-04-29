@@ -1,0 +1,242 @@
+.toners-head {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.toners-head > .toners-print-btn:first-of-type {
+    margin-left: auto;
+}
+
+.toners-print-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    min-height: 2.2rem;
+    padding: 0.4rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.toners-card {
+    gap: 1rem;
+}
+
+.toners-grid {
+    display: grid;
+    grid-template-columns: 2fr 0.8fr 1.5fr 1.2fr 1.1fr 1.5fr;
+    gap: 0.6rem;
+}
+
+.toners-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.toners-grid span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.toners-grid input {
+    min-height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: 0.36rem 0.5rem;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+.toners-grid input:focus {
+    border-color: var(--color-text-secondary);
+}
+
+.toners-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.autosave-status {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.toners-actions-buttons {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.toners-save-btn,
+.toners-secondary-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toners-save-btn {
+    background-color: var(--color-text-secondary);
+    color: var(--color-tooltip-text);
+}
+
+.toners-secondary-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.toners-log-card {
+    margin-top: 1rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.toners-log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.toners-log-head h3 {
+    font-size: 0.92rem;
+}
+
+.toners-log-head span {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.toners-log-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.toners-log-table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+}
+
+.toners-log-table th,
+.toners-log-table td {
+    padding: 0.7rem 0.4rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.toners-log-table th {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 0.35rem;
+}
+
+.action-btn:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.empty-log td {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+@media (max-width: 1180px) {
+    .toners-grid {
+        grid-template-columns: repeat(2, minmax(220px, 1fr));
+    }
+}
+
+@media (max-width: 700px) or (max-height: 683px) {
+    .toners-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toners-print-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .toners-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toners-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toners-actions-buttons {
+        width: 100%;
+    }
+
+    .toners-save-btn,
+    .toners-secondary-btn {
+        flex: 1;
+    }
+
+    .toners-log-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media print {
+    .sidebar,
+    .sidebar-btn,
+    .dark-mode-btn,
+    .toners-head,
+    .toners-actions,
+    .toners-log-card {
+        display: none !important;
+    }
+
+    body,
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .toners-card {
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+    }
+}

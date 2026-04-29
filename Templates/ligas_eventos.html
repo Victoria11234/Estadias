@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ligas</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/ligas_eventos.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="ligas-head">
+			<div>
+				<h1>Ligas</h1>
+			</div>
+			<a href="/historial.html?modulo=ligas_eventos" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card ligas-card" id="ligas-form">
+			<div class="ligas-grid">
+				<label>
+					<span>Tipo de Evento</span>
+					<select name="tipoEvento" required>
+						<option value="">Selecciona una opcion</option>
+						<option value="Examen profesional">Examen profesional</option>
+						<option value="Seminario">Seminario</option>
+						<option value="Conferencia">Conferencia</option>
+						<option value="Reunion">Reunion</option>
+						<option value="Coloquio">Coloquio</option>
+						<option value="Curso">Curso</option>
+						<option value="Presentacion de libro">Presentacion de libro</option>
+						<option value="Otro">Otro</option>
+					</select>
+				</label>
+				<label>
+					<span>Fecha de Registro</span>
+					<input type="date" name="fechaRegistro" required>
+				</label>
+				<label>
+					<span>Fecha del Evento</span>
+					<input type="date" name="fechaEvento" required>
+				</label>
+				<label>
+					<span>Hora del Evento</span>
+					<input type="time" name="horaEvento" required>
+				</label>
+				<label>
+					<span>Solicitante</span>
+					<input type="text" name="solicitanteNombre" placeholder="Nombre del solicitante" required>
+				</label>
+				<label class="ligas-wide">
+					<span>Liga en Linea</span>
+					<input type="url" name="ligaEvento" placeholder="https://..." required>
+				</label>
+			</div>
+
+			<div class="ligas-actions">
+				<span class="autosave-status" id="ligas-autosave-status">Borrador listo</span>
+				<div class="ligas-actions-buttons">
+					<button type="button" class="ligas-secondary-btn" id="ligas-clear-btn">Limpiar</button>
+					<button type="submit" class="ligas-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card ligas-log-card">
+			<div class="ligas-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="ligas-total">Total: 0</span>
+			</div>
+			<div class="ligas-log-table-wrap">
+				<table class="ligas-log-table" aria-label="Tabla de registros de ligas en linea">
+					<thead>
+						<tr>
+							<th>Tipo de Evento</th>
+							<th>Fecha de Registro</th>
+							<th>Fecha del Evento</th>
+							<th>Hora</th>
+							<th>Solicitante</th>
+							<th>Liga</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="ligas-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+	<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/ligas_eventos.js"></script>
+</body>
+</html>

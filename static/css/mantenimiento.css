@@ -1,0 +1,326 @@
+.mantenimiento-head {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mantenimiento-head > .mantenimiento-print-btn:first-of-type {
+    margin-left: auto;
+}
+
+.mantenimiento-print-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    min-height: 2.2rem;
+    padding: 0.4rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.mantenimiento-card {
+    gap: 1rem;
+}
+
+.mantenimiento-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.autosave-status {
+    font-size: 0.76rem;
+    color: var(--color-text-secondary);
+}
+
+.mantenimiento-actions-buttons {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.mantenimiento-save-btn,
+.mantenimiento-secondary-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mantenimiento-save-btn {
+    background-color: var(--color-text-secondary);
+    color: var(--color-tooltip-text);
+}
+
+.mantenimiento-secondary-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.mantenimiento-log-card {
+    margin-top: 1rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.mantenimiento-log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.mantenimiento-log-head h3 {
+    font-size: 0.92rem;
+}
+
+.mantenimiento-log-head span {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.mantenimiento-log-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.mantenimiento-log-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.mantenimiento-log-table th,
+.mantenimiento-log-table td {
+    padding: 0.7rem 0.4rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.mantenimiento-log-table th {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 0.35rem;
+}
+
+.action-btn:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.empty-log td {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+.line-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 0.7rem;
+}
+
+.line-fields label,
+.equipo-grid .cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.line-fields input,
+.equipo-grid input,
+.checklist-block textarea {
+    min-height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: 0.38rem 0.5rem;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+.line-fields input:focus,
+.equipo-grid input:focus,
+.checklist-block textarea:focus {
+    border-color: var(--color-text-secondary);
+}
+
+.equipo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 0.6rem;
+}
+
+.equipo-grid .span-2 {
+    grid-column: span 2;
+}
+
+.checklist-block {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.checklist-block h3 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+.checklist-block label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: var(--color-text-primary);
+}
+
+.checklist-block input[type="checkbox"] {
+    margin-top: 0.16rem;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-text-secondary);
+}
+
+.checklist-block textarea {
+    width: 100%;
+    min-height: 7rem;
+    resize: vertical;
+    margin-top: 0.35rem;
+}
+
+.firmas-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.firma-box {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    min-height: 4.7rem;
+    padding-top: 2.4rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+}
+
+@media (max-width: 980px) {
+    .line-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .equipo-grid {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 700px) or (max-height: 683px) {
+    .mantenimiento-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mantenimiento-print-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .equipo-grid,
+    .firmas-row {
+        grid-template-columns: 1fr;
+    }
+
+    .mantenimiento-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mantenimiento-actions-buttons {
+        width: 100%;
+    }
+
+    .mantenimiento-save-btn,
+    .mantenimiento-secondary-btn {
+        flex: 1;
+    }
+
+    .mantenimiento-log-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .equipo-grid .span-2 {
+        grid-column: span 1;
+    }
+}
+
+@media print {
+    .sidebar,
+    .sidebar-btn,
+    .dark-mode-btn,
+    .mantenimiento-head,
+    .mantenimiento-actions,
+    .mantenimiento-log-card {
+        display: none !important;
+    }
+
+    body,
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .mantenimiento-card {
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+    }
+
+    .checklist-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

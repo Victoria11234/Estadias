@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Resguardo de Equipo y Bienes Materiales</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/resguardo_inventario.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main class="resguardo-inv-main">
+		<section class="resguardo-inv-head">
+			<div>
+				<h1>Resguardo de Inventario</h1>
+			</div>
+			<a href="/historial.html?modulo=resguardo_inventario" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card resguardo-inv-card" id="resguardo-inv-form">
+			<div class="resguardo-inv-grid">
+				<label>
+					<span>No. de Resguardo</span>
+					<input type="text" name="folio" placeholder="Folio" autocomplete="off">
+				</label>
+				<label>
+					<span>Fecha</span>
+					<input type="date" name="fecha" required>
+				</label>
+				<label>
+					<span>Centro de Costos</span>
+					<input type="text" name="centroCostos" placeholder="Centro de costos" required>
+				</label>
+				<label>
+					<span>Responsable</span>
+					<input type="text" name="responsable" placeholder="Nombre del responsable" required>
+				</label>
+				<label>
+					<span>Puesto</span>
+					<input type="text" name="puesto" placeholder="Puesto" required>
+				</label>
+				<label>
+					<span>Entregó</span>
+					<input type="text" name="entrego" placeholder="Nombre y firma" required>
+				</label>
+				<label>
+					<span>Recibió</span>
+					<input type="text" name="recibio" placeholder="Nombre y firma" required>
+				</label>
+			</div>
+
+			<section class="resguardo-inv-section">
+				<h3>Bienes resguardados</h3>
+				<div class="resguardo-inv-items">
+					<div class="resguardo-inv-item">
+						<h4>Bien 1</h4>
+						<div class="resguardo-inv-item-grid">
+							<label>
+								<span>No. de serie</span>
+								<input type="text" name="serie1" placeholder="Serie" required>
+							</label>
+							<label>
+								<span>Cuenta contable</span>
+								<input type="text" name="cuentaContable1" placeholder="Cuenta contable">
+							</label>
+							<label class="resguardo-inv-wide">
+								<span>Descripción del bien</span>
+								<input type="text" name="descripcion1" placeholder="Descripción del bien" required>
+							</label>
+							<label>
+								<span>Estado físico</span>
+								<input type="text" name="estadoFisico1" placeholder="Estado físico" required>
+							</label>
+						</div>
+					</div>
+
+					<div class="resguardo-inv-item">
+						<h4>Bien 2</h4>
+						<div class="resguardo-inv-item-grid">
+							<label>
+								<span>No. de serie</span>
+								<input type="text" name="serie2" placeholder="Serie" required>
+							</label>
+							<label>
+								<span>Cuenta contable</span>
+								<input type="text" name="cuentaContable2" placeholder="Cuenta contable">
+							</label>
+							<label class="resguardo-inv-wide">
+								<span>Descripción del bien</span>
+								<input type="text" name="descripcion2" placeholder="Descripción del bien" required>
+							</label>
+							<label>
+								<span>Estado físico</span>
+								<input type="text" name="estadoFisico2" placeholder="Estado físico" required>
+							</label>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<div class="resguardo-inv-actions">
+				<span class="autosave-status" id="resguardo-inv-autosave-status">Borrador listo</span>
+				<div class="resguardo-inv-actions-buttons">
+					<button type="button" class="resguardo-inv-secondary-btn" id="resguardo-inv-clear-btn">Limpiar</button>
+					<button type="submit" class="resguardo-inv-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card resguardo-inv-log-card">
+			<div class="resguardo-inv-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="resguardo-inv-total">Total: 0</span>
+			</div>
+			<div class="resguardo-inv-log-table-wrap">
+				<table class="resguardo-inv-log-table" aria-label="Tabla de registros de resguardo de inventario">
+					<thead>
+						<tr>
+							<th>Folio</th>
+							<th>Fecha</th>
+							<th>Centro de Costos</th>
+							<th>Responsable</th>
+							<th>Puesto</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="resguardo-inv-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+	<script src="/static/js/resguardo_inventario.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Préstamo de Equipos</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/prestamos.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="prestamos-head">
+			<div>
+				<h1>Préstamo de Equipo</h1>
+			</div>
+			<a href="/historial.html?modulo=prestamos" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card prestamos-card" id="prestamos-form">
+			<input type="hidden" name="registroId" id="registro-id">
+			<section class="prestamos-section">
+				<div class="date-time-grid">
+					<label><span>Fecha préstamo</span><input type="date" name="fechaPrestamo" required></label>
+					<label><span>De</span><input type="time" name="horaDesde" required></label>
+					<label><span>A</span><input type="time" name="horaHasta" required></label>
+					<label><span>Fecha de entrega</span><input type="date" name="fechaEntrega" required></label>
+				</div>
+				<div class="line-grid line-grid-3">
+					<label><span>Maestro(a)</span><input type="text" name="maestro" required></label>
+					<label><span>Aula</span><input type="text" name="aula"></label>
+					<label><span>No. control</span><input type="text" name="numeroControl"></label>
+				</div>
+			</section>
+
+			<section class="prestamos-section">
+				<h3>Equipo y Accesorios</h3>
+				<div class="checks-grid checks-4">
+					<label><input type="checkbox" name="cableVga"> Cable VGA</label>
+					<label><input type="checkbox" name="bocinas"> Bocinas</label>
+					<label><input type="checkbox" name="cableRed"> Cable red</label>
+					<label><input type="checkbox" name="apuntador"> Apuntador</label>
+					<label><input type="checkbox" name="laptop"> Laptop</label>
+					<label><input type="checkbox" name="videoProyector"> Video-proyector</label>
+					<label><input type="checkbox" name="extensionMultiple"> Extensión / múltiple</label>
+					<label><input type="checkbox" name="sonidoMicrofono"> Sonido / micrófono</label>
+					<label><input type="checkbox" name="cargador"> Cargador</label>
+					<label><input type="checkbox" name="gps"> GPS</label>
+					<label><input type="checkbox" name="camaraWeb"> Cámara web</label>
+					<label><input type="checkbox" name="grabadora"> Grabadora</label>
+					<label><input type="checkbox" name="audifonos"> Audífonos</label>
+				</div>
+				<div class="return-status-grid">
+					<label><span>Adaptador</span><input type="text" name="adaptador" placeholder="Ejemplo: C, Mac, HDMI-Mini"></label>
+					<label><span>Entregó credencial</span>
+						<select name="entregoCredencial" required>
+							<option value="">Seleccione...</option>
+							<option value="Sí">Sí</option>
+							<option value="No">No</option>
+						</select>
+					</label>
+				</div>
+			</section>
+
+			<section class="prestamos-section">
+				<div class="line-grid">
+					<label><span>Observaciones</span><textarea name="observaciones" rows="2"></textarea></label>
+					<label><span>Personal informática que entrega</span><input type="text" name="personalEntrega" required></label>
+				</div>
+			</section>
+
+			<div class="prestamos-actions">
+				<span class="autosave-status" id="prestamos-autosave-status">Borrador listo</span>
+				<div class="prestamos-actions-buttons">
+					<button type="button" class="prestamos-secondary-btn" id="prestamos-clear-btn">Limpiar</button>
+					<button type="submit" class="prestamos-save-btn" id="prestamos-submit-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card prestamos-log-card">
+			<div class="prestamos-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="prestamos-total">Total: 0</span>
+			</div>
+			<div class="prestamos-log-table-wrap">
+				<table class="prestamos-log-table" aria-label="Tabla de registros de préstamos">
+					<thead>
+						<tr>
+							<th>Fecha préstamo</th>
+							<th>Horario</th>
+							<th>Fecha entrega</th>
+							<th>Maestro(a)</th>
+							<th>Aula</th>
+							<th>No. control</th>
+							<th>Equipo marcado</th>
+							<th>Credencial</th>
+							<th>Acción</th>
+						</tr>
+					</thead>
+					<tbody id="prestamos-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/prestamos.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

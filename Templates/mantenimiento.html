@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mantenimiento de Equipos</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/mantenimiento.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="mantenimiento-head">
+			<div>
+				<h1>Mantenimiento de Equipos</h1>
+			</div>
+			<a href="/historial.html?modulo=mantenimiento" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card mantenimiento-card" id="mantenimiento-form">
+			<div class="line-fields">
+				<label>Fecha de mantenimiento
+					<input type="date" name="fecha_mantenimiento" required>
+				</label>
+				<label>Responsable del mantenimiento
+					<input type="text" name="responsable_mantenimiento" placeholder="Nombre del responsable" required>
+				</label>
+			</div>
+
+			<div class="equipo-grid">
+				<label class="cell span-2">Área
+					<input type="text" name="area" placeholder="Área" required>
+				</label>
+				<label class="cell">N° Serie Equipo
+					<input type="text" name="serie_equipo" placeholder="Serie" required>
+				</label>
+				<label class="cell">Tipo de Equipo
+					<input type="text" name="tipo_equipo" placeholder="Tipo" required>
+				</label>
+				<label class="cell span-2">Usuario del Equipo
+					<input type="text" name="usuario_equipo" placeholder="Usuario responsable" required>
+				</label>
+			</div>
+
+			<div class="checklist-block">
+				<h3>Revisión Física</h3>
+				<label><input type="checkbox" name="check_fisica" value="Limpieza externa de la carcasa y componentes"> Limpieza externa de la carcasa y componentes.</label>
+				<label><input type="checkbox" name="check_fisica" value="Verificación del estado de cables y conexiones"> Verificación del estado de cables y conexiones.</label>
+				<label><input type="checkbox" name="check_fisica" value="Inspección visual de daños físicos en el equipo"> Inspección visual de daños físicos en el equipo.</label>
+			</div>
+
+			<div class="checklist-block">
+				<h3>Revisión de Hardware</h3>
+				<label><input type="checkbox" name="check_hardware" value="Comprobación de la memoria RAM"> Comprobación de la memoria RAM.</label>
+				<label><input type="checkbox" name="check_hardware" value="Verificación del estado del disco duro"> Verificación del estado del disco duro.</label>
+				<label><input type="checkbox" name="check_hardware" value="Revisión de temperatura y ventilación del sistema"> Revisión de temperatura y ventilación del sistema.</label>
+				<label><input type="checkbox" name="check_hardware" value="Evaluación del estado de la batería"> Evaluación del estado de la batería (si aplica).</label>
+			</div>
+
+			<div class="checklist-block">
+				<h3>Revisión de Software</h3>
+				<label><input type="checkbox" name="check_software" value="Actualización de sistema operativo y aplicaciones"> Actualización de sistema operativo y aplicaciones.</label>
+				<label><input type="checkbox" name="check_software" value="Escaneo de virus y malware"> Escaneo de virus y malware.</label>
+				<label><input type="checkbox" name="check_software" value="Verificación de configuración de red y conexión a internet"> Verificación de configuración de red y conexión a internet.</label>
+			</div>
+
+			<div class="checklist-block">
+				<h3>Mantenimiento Preventivo</h3>
+				<label><input type="checkbox" name="check_preventivo" value="Limpieza interna del equipo"> Limpieza interna del equipo.</label>
+				<label><input type="checkbox" name="check_preventivo" value="Eliminación de archivos temporales"> Eliminación de archivos temporales.</label>
+			</div>
+
+			<div class="checklist-block">
+				<h3>Observaciones y Recomendaciones</h3>
+				<label><input type="checkbox" name="check_observaciones" value="Detalles adicionales o problemas encontrados"> Detalles adicionales o problemas encontrados durante el mantenimiento.</label>
+				<label><input type="checkbox" name="check_observaciones" value="Recomendaciones para el usuario"> Recomendaciones para el usuario sobre el uso y cuidado del equipo.</label>
+				<textarea rows="5" name="observaciones" placeholder="Escribe observaciones aquí..."></textarea>
+			</div>
+
+			<div class="mantenimiento-actions" id="mantenimiento-actions">
+				<span class="autosave-status" id="autosave-status">Borrador listo</span>
+				<div class="mantenimiento-actions-buttons">
+					<button type="button" class="mantenimiento-secondary-btn" id="mantenimiento-clear-btn">Limpiar</button>
+					<button type="submit" class="mantenimiento-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card mantenimiento-log-card">
+			<div class="mantenimiento-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="mantenimiento-total">Total: 0</span>
+			</div>
+			<div class="mantenimiento-log-table-wrap">
+				<table class="mantenimiento-log-table">
+					<thead>
+						<tr>
+							<th>Fecha</th>
+							<th>Responsable</th>
+							<th>Área</th>
+							<th>Equipo</th>
+							<th>Usuario</th>
+							<th>Checks</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="mantenimiento-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/mantenimiento.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

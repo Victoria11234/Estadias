@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Requisición de Toner</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/toners.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="toners-head">
+			<div>
+				<h1>Requisición de Toner</h1>
+			</div>
+			<a href="/historial.html?modulo=toners" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card toners-card" id="toners-form">
+			<div class="toners-grid">
+				<label>
+					<span>Nombre Solicitante</span>
+					<input type="text" name="nombreSolicitante" placeholder="Nombre completo" required>
+				</label>
+				<label>
+					<span>Cantidad</span>
+					<input type="number" name="cantidad" min="1" step="1" placeholder="0" required>
+				</label>
+				<label>
+					<span>Modelo Impresora</span>
+					<input type="text" name="modeloImpresora" placeholder="Modelo" required>
+				</label>
+				<label>
+					<span>Cartucho</span>
+					<input type="text" name="cartucho" placeholder="Tipo de cartucho" required>
+				</label>
+				<label>
+					<span>Fecha de entrega</span>
+					<input type="date" name="fechaEntrega" required>
+				</label>
+				<label>
+					<span>Firma Toner Recibido</span>
+					<input type="text" name="firmaRecibido" placeholder="Nombre/Firma" required>
+				</label>
+			</div>
+
+			<div class="toners-actions">
+				<span class="autosave-status" id="toners-autosave-status">Borrador listo</span>
+				<div class="toners-actions-buttons">
+					<button type="button" class="toners-secondary-btn" id="toners-clear-btn">Limpiar</button>
+					<button type="submit" class="toners-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card toners-log-card">
+			<div class="toners-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="toners-total">Total: 0</span>
+			</div>
+			<div class="toners-log-table-wrap">
+				<table class="toners-log-table" aria-label="Tabla de registros de toner">
+					<thead>
+						<tr>
+							<th>Nombre Solicitante</th>
+							<th>Cantidad</th>
+							<th>Modelo Impresora</th>
+							<th>Cartucho</th>
+							<th>Fecha de entrega</th>
+							<th>Firma Toner Recibido</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="toners-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/toners.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión</title>
+    <link rel="stylesheet" href="/static/css/index.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+    {% include '_sidebar.html' %}
+
+	<main>
+        <h1>Sistema de Gestión - EAHNM</h1>
+        <h2>Departamento de Informática | Consulta y seguimiento de registros</h2>
+        <div class="cards-container">
+            <div class="card">
+            <div class="card-header">
+                <i class="bx bx-file-blank"></i>
+                <h3>Registros del periodo</h3>
+            </div>
+            <p class="card-value">0</p>
+            <p class="card-subtitle">Total de registros</p>
+            </div>
+            <div class="card">
+            <div class="card-header">
+                <i class="bx bx-check-circle"></i>
+                <h3>Servicios activos</h3>
+            </div>
+            <p class="card-value">0</p>
+            <p class="card-subtitle">En progreso</p>
+            </div>
+            <div class="card">
+            <div class="card-header">
+                <i class="bx bx-handshake"></i>
+                <h3>Préstamos activos</h3>
+            </div>
+            <p class="card-value">0</p>
+            <p class="card-subtitle">Equipos prestados</p>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Alertas</h2>
+        <div class="card alerts-card">
+            <div id="alerts-container"></div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Actividad Reciente</h2>
+        <div class="card activity-card">
+            <div id="activity-container"></div>
+        </div>
+    </main>
+
+    <script src="/events.js"></script>
+    <script src="/static/js/pdf-export.js"></script>
+    <script src="/static/js/index.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

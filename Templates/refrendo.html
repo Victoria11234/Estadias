@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Refrendo / Impresión Credencial</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/refrendo.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="refrendo-head">
+			<div>
+				<h1>Refrendo / Impresión Credencial</h1>
+			</div>
+			<a href="/historial.html?modulo=refrendo" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card refrendo-card" id="refrendo-form">
+			<div class="refrendo-grid-top">
+				<label>
+					<span>Fecha</span>
+					<input type="date" name="fecha" required>
+				</label>
+				<label>
+					<span>Folio Asignado</span>
+					<input type="text" name="folio" placeholder="Folio" required>
+				</label>
+				<label>
+					<span>Nombre Solicitante</span>
+					<input type="text" name="nombre" placeholder="Nombre completo" required>
+				</label>
+				<label>
+					<span>Firma Solicitante</span>
+					<input type="text" name="firmaSolicitante" placeholder="Nombre/Firma" required>
+				</label>
+				<label>
+					<span>Firma Atención</span>
+					<input type="text" name="firmaAtencion" placeholder="Responsable" required>
+				</label>
+			</div>
+
+			<div class="refrendo-carrera-box">
+				<span class="group-title">Carrera</span>
+				<div class="carrera-options">
+					<label><input type="checkbox" name="carrera" value="Arqueología"> Arqueología</label>
+					<label><input type="checkbox" name="carrera" value="Física"> Física</label>
+					<label><input type="checkbox" name="carrera" value="Lingüística"> Lingüística</label>
+					<label><input type="checkbox" name="carrera" value="Social"> Social</label>
+					<label><input type="checkbox" name="carrera" value="MAF"> MAF</label>
+					<label><input type="checkbox" name="carrera" value="MAS"> MAS</label>
+					<label><input type="checkbox" name="carrera" value="MAE"> DAS</label>
+				</div>
+			</div>
+
+			<div class="refrendo-tipo-box">
+				<span class="group-title">Tipo de Solicitud</span>
+				<div class="tipo-options">
+					<label><input type="radio" name="tipoSolicitud" value="REFRIENDO" required> REFRENDO</label>
+					<label><input type="radio" name="tipoSolicitud" value="IMPRESIÓN"> IMPRESIÓN</label>
+				</div>
+			</div>
+
+			<div class="refrendo-actions" id="refrendo-actions">
+				<span class="autosave-status" id="refrendo-autosave-status">Borrador listo</span>
+				<div class="refrendo-actions-buttons">
+					<button type="button" class="refrendo-secondary-btn" id="refrendo-clear-btn">Limpiar</button>
+					<button type="submit" class="refrendo-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card refrendo-log-card">
+			<div class="refrendo-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="refrendo-total">Total: 0</span>
+			</div>
+			<div class="refrendo-log-table-wrap">
+				<table class="refrendo-log-table" aria-label="Tabla de refrendos guardados">
+					<thead>
+						<tr>
+							<th>Fecha</th>
+							<th>Folio</th>
+							<th>Nombre Solicitante</th>
+							<th>Carrera</th>
+							<th>Tipo</th>
+							<th>Firma Atención</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="refrendo-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/refrendo.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

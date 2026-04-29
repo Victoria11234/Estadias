@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Formato de Resguardo</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/resguardo.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="resguardo-head">
+			<div>
+				<h1>Resguardo de Equipo y Accesorios</h1>
+			</div>
+			<a href="/historial.html?modulo=resguardo" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card resguardo-card" id="resguardo-form">
+			<div class="resguardo-grid">
+				<label>
+					<span>Nombre Resguardante</span>
+					<input type="text" name="nombreResguardante" placeholder="Nombre completo" required>
+				</label>
+				<label>
+					<span>Área o Departamento</span>
+					<input type="text" name="areaDepartamento" placeholder="Área" required>
+				</label>
+				<label>
+					<span>Cantidad</span>
+					<input type="number" name="cantidad" min="1" step="1" placeholder="0" required>
+				</label>
+				<label>
+					<span>Descripción (Equipo)</span>
+					<input type="text" name="descripcionEquipo" placeholder="Descripción" required>
+				</label>
+				<label>
+					<span>Fecha Entrega</span>
+					<input type="date" name="fechaEntrega" required>
+				</label>
+				<label>
+					<span>Hora Entrega</span>
+					<input type="time" name="horaEntrega" required>
+				</label>
+				<label>
+					<span>Firma de Recibido</span>
+					<input type="text" name="firmaRecibido" placeholder="Nombre/Firma" required>
+				</label>
+			</div>
+
+			<div class="resguardo-actions">
+				<span class="autosave-status" id="resguardo-autosave-status">Borrador listo</span>
+				<div class="resguardo-actions-buttons">
+					<button type="button" class="resguardo-secondary-btn" id="resguardo-clear-btn">Limpiar</button>
+					<button type="submit" class="resguardo-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card resguardo-log-card">
+			<div class="resguardo-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="resguardo-total">Total: 0</span>
+			</div>
+			<div class="resguardo-log-table-wrap">
+				<table class="resguardo-log-table" aria-label="Tabla de registros de resguardo">
+					<thead>
+						<tr>
+							<th>Nombre Resguardante</th>
+							<th>Área o Departamento</th>
+							<th>Cantidad</th>
+							<th>Descripción</th>
+							<th>Fecha Entrega</th>
+							<th>Hora Entrega</th>
+							<th>Firma de Recibido</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="resguardo-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/resguardo.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

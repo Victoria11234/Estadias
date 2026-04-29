@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Solicitud Correo Electrónico</title>
+	<link rel="stylesheet" href="/static/css/index.css">
+	<link rel="stylesheet" href="/static/css/correo.css">
+	<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+	{% include '_sidebar.html' %}
+
+	<main>
+		<section class="correo-head">
+			<div>
+				<h1>Solicitud Correo Electrónico</h1>
+			</div>
+			<a href="/historial.html?modulo=correo" class="history-link">
+				<i class="bx bx-history"></i>
+				<span>Historial</span>
+			</a>
+		</section>
+
+		<form class="card correo-card" id="correo-form">
+			<div class="correo-grid">
+				<label>
+					<span>Movimiento</span>
+					<select name="movimiento" required>
+						<option value="">Seleccione...</option>
+						<option value="Alta">Alta</option>
+						<option value="Baja">Baja</option>
+						<option value="Revisión de Contraseña">Revisión de Contraseña</option>
+						<option value="Actualización de firma">Actualización de datos</option>
+					</select>
+				</label>
+				<label>
+					<span>Nombre Solicitante</span>
+					<input type="text" name="nombreSolicitante" required>
+				</label>
+				<label>
+					<span>RFC</span>
+					<input type="text" name="rfc" required>
+				</label>
+				<label>
+					<span>Correo Institucional</span>
+					<input type="email" name="correoInstitucional" placeholder="usuario@eahnm.edu.mx" required>
+				</label>
+				<label>
+					<span>Firma Solicitud</span>
+					<input type="text" name="firmaSolicitud" required>
+				</label>
+			</div>
+
+			<div class="correo-notes">
+				<p>* 1-Alta | 2-Baja | 3-Revisión de Contraseña | 4-Actualización de datos / *solo aplica para la solicitud (2 - 3 - 4)</p>
+			</div>
+
+			<div class="correo-actions">
+				<span class="autosave-status" id="correo-autosave-status">Borrador listo</span>
+				<div class="correo-actions-buttons">
+					<button type="button" class="correo-secondary-btn" id="correo-clear-btn">Limpiar</button>
+					<button type="submit" class="correo-save-btn">Guardar registro</button>
+				</div>
+			</div>
+		</form>
+
+		<section class="card correo-log-card">
+			<div class="correo-log-head">
+				<h3>Registros Guardados</h3>
+				<span id="correo-total">Total: 0</span>
+			</div>
+			<div class="correo-log-table-wrap">
+				<table class="correo-log-table" aria-label="Tabla de registros de correo institucional">
+					<thead>
+						<tr>
+							<th>Movimiento</th>
+							<th>Nombre Solicitante</th>
+							<th>RFC</th>
+							<th>Correo Institucional</th>
+							<th>Firma Solicitud</th>
+							<th>Acciones</th>
+						</tr>
+					</thead>
+					<tbody id="correo-log-body"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script src="/events.js"></script>
+<script src="/static/js/pdf-export.js"></script>
+	<script src="/static/js/correo.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

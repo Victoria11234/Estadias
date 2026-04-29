@@ -1,0 +1,359 @@
+.prestamos-head {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.prestamos-head > .prestamos-print-btn:first-of-type {
+    margin-left: auto;
+}
+
+.prestamos-print-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    min-height: 2.2rem;
+    padding: 0.4rem 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.prestamos-card {
+    gap: 0.9rem;
+}
+
+.prestamos-section {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.prestamos-section h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.line-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+}
+
+.line-grid label,
+.date-time-grid label,
+.sign-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.line-grid span,
+.date-time-grid span,
+.sign-grid span {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.line-grid input,
+.line-grid textarea,
+.date-time-grid input,
+.date-time-grid select,
+.sign-grid input,
+.return-status-grid input,
+.return-status-grid select {
+    min-height: 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: 0.36rem 0.5rem;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+.line-grid textarea {
+    resize: vertical;
+}
+
+.checks-grid {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.checks-3 {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+}
+
+.checks-4 {
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+}
+
+.checks-grid label {
+    display: flex;
+    align-items: center;
+    gap: 0.38rem;
+    font-size: 0.82rem;
+}
+
+.date-time-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(180px, 1fr));
+    gap: 0.6rem;
+}
+
+.return-status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+    gap: 0.6rem;
+}
+
+.terms-box p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+}
+
+.penalty-text {
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+
+.sign-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+    gap: 0.6rem;
+}
+
+.prestamos-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding-top: 0.2rem;
+}
+
+.autosave-status {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.prestamos-actions-buttons {
+    display: flex;
+    gap: 0.55rem;
+}
+
+.prestamos-save-btn,
+.prestamos-secondary-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.45rem;
+    min-height: 2.1rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.prestamos-save-btn {
+    background-color: var(--color-text-secondary);
+    color: var(--color-tooltip-text);
+}
+
+.prestamos-secondary-btn {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+}
+
+.prestamos-log-card {
+    margin-top: 1rem;
+    padding: 0;
+    overflow: hidden;
+}
+
+.prestamos-log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.prestamos-log-head h3 {
+    font-size: 0.92rem;
+}
+
+.prestamos-log-head span {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+.prestamos-log-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.prestamos-log-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+}
+
+.prestamos-log-table th,
+.prestamos-log-table td {
+    padding: 0.7rem 0.4rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 0.75rem;
+}
+
+.prestamos-log-table th {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.18rem 0.5rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    border: 1px solid var(--color-border);
+}
+
+.status-pending {
+    background-color: color-mix(in srgb, var(--color-bg) 85%, var(--color-text-secondary) 15%);
+    color: var(--color-text-primary);
+}
+
+.status-returned {
+    background-color: color-mix(in srgb, var(--color-surface) 30%, var(--color-bg) 70%);
+    color: var(--color-text-primary);
+}
+
+.recover-btn {
+    border: 1px solid var(--color-border);
+    border-radius: 0.35rem;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    padding: 0.28rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.recover-btn:hover {
+    background-color: var(--color-bg);
+}
+
+.action-btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 0.35rem;
+    margin-left: 0.2rem;
+}
+
+.action-btn:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+}
+
+.empty-log td {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+
+@media (max-width: 1200px) {
+    .checks-3,
+    .checks-4,
+    .date-time-grid,
+    .sign-grid,
+    .return-status-grid {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 700px) or (max-height: 683px) {
+    .prestamos-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .prestamos-print-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .checks-3,
+    .checks-4,
+    .date-time-grid,
+    .sign-grid,
+    .return-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prestamos-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .prestamos-actions-buttons {
+        width: 100%;
+    }
+
+    .prestamos-save-btn,
+    .prestamos-secondary-btn {
+        flex: 1;
+    }
+
+    .prestamos-log-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media print {
+    .sidebar,
+    .sidebar-btn,
+    .dark-mode-btn,
+    .prestamos-head,
+    .prestamos-actions,
+    .prestamos-log-card {
+        display: none !important;
+    }
+
+    body,
+    main {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .prestamos-card {
+        border: 1px solid #bbb !important;
+        box-shadow: none !important;
+    }
+}

@@ -1,0 +1,183 @@
+.config-header {
+	margin-bottom: 1.3rem;
+}
+
+.config-header h1 {
+	font-size: 1.6rem;
+	margin-bottom: 0.3rem;
+}
+
+.config-header h2 {
+	font-size: 0.95rem;
+	font-weight: 500;
+	color: var(--color-text-secondary);
+}
+
+.config-shell {
+	display: grid;
+	grid-template-columns: 280px 1fr;
+	gap: 1rem;
+	padding: 1rem;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 0.9rem;
+}
+
+.config-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-radius: 0.7rem;
+	border: 1px solid var(--color-border);
+	background-color: var(--color-bg);
+}
+
+.config-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	border: none;
+	border-radius: 0.6rem;
+	background: transparent;
+	color: var(--color-text-secondary);
+	padding: 0.7rem 0.8rem;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.config-menu-item i {
+	font-size: 1.2rem;
+}
+
+.config-menu-item:hover,
+.config-menu-item.active {
+	background-color: var(--color-surface);
+	color: var(--color-text-primary);
+}
+
+.config-content {
+	padding: 0.5rem;
+}
+
+.config-message {
+	min-height: 1.4rem;
+	margin-bottom: 0.7rem;
+	font-size: 0.9rem;
+	color: var(--color-text-secondary);
+}
+
+.config-message.error {
+	color: #d64545;
+}
+
+.config-message.success {
+	color: #0c8b4b;
+}
+
+.config-panel {
+	display: none;
+}
+
+.config-panel.active {
+	display: block;
+}
+
+.config-panel h3 {
+	font-size: 1.15rem;
+	margin-bottom: 0.9rem;
+}
+
+.config-form {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	max-width: 540px;
+}
+
+.config-form label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+
+.config-form label span {
+	font-size: 0.9rem;
+	color: var(--color-text-secondary);
+}
+
+.config-form input {
+	width: 100%;
+	border: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+	color: var(--color-text-primary);
+	border-radius: 0.55rem;
+	padding: 0.65rem 0.7rem;
+	outline: none;
+}
+
+.config-form input:focus {
+	border-color: #2f6fed;
+	box-shadow: 0 0 0 2px rgba(47, 111, 237, 0.18);
+}
+
+.config-actions {
+	margin-top: 0.3rem;
+}
+
+.primary-btn {
+	border: none;
+	border-radius: 0.6rem;
+	background-color: #2f6fed;
+	color: #fff;
+	font-weight: 600;
+	padding: 0.65rem 1rem;
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+
+.primary-btn:hover {
+	opacity: 0.92;
+}
+
+.photo-layout {
+	display: grid;
+	grid-template-columns: 160px 1fr;
+	gap: 1rem;
+	align-items: start;
+}
+
+.photo-preview-wrap {
+	width: 160px;
+	height: 160px;
+	border-radius: 50%;
+	border: 2px solid var(--color-border);
+	overflow: hidden;
+	background-color: var(--color-bg);
+}
+
+.photo-preview-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+@media (max-width: 980px) {
+	.config-shell {
+		grid-template-columns: 1fr;
+	}
+
+	.config-menu {
+		flex-direction: row;
+		overflow-x: auto;
+	}
+
+	.config-menu-item {
+		white-space: nowrap;
+	}
+
+	.photo-layout {
+		grid-template-columns: 1fr;
+	}
+}
